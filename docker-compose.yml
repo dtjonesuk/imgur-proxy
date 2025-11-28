@@ -1,0 +1,22 @@
+services:
+  pacfile:
+    image: busybox
+    container_name: pacfile
+    ports:
+      - 8080:8080
+    volumes:
+      - ./my.pac:/var/www/my.pac
+    command: busybox httpd -f -p 8080 -h /var/www 
+  gluetun:
+    image: qmcgaw/gluetun
+    container_name: gluetun
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - 8888:8888/tcp
+    volumes:
+      - /var/cache/gluetun:/gluetun
+    env_file: .env
+
